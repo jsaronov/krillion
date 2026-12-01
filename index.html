@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heartbreak Newton Trivia</title>
+<meta name="description" content="A daily trivia run through Newton, Massachusetts. Seven questions, 25 seconds each. Rare answers climb higher.">
+<meta name="theme-color" content="#1d46b8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#" id="homeLink" aria-label="Heartbreak home">
+    <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 19 L8 12 L12 14 L19 5 L23 8 L31 1 L31 19 Z"/></svg>
+    <span>Heartbreak</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#archive" id="navArchive">Archive</a>
+    <a href="#training" id="navTraining">Training</a>
+    <button type="button" class="how-open">How to play</button>
+    <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="screen home" id="home">
+    <div class="bib-wrap">
+      <div class="bib" id="bib">
+        <div class="bib-top"><span>Newton, Mass.</span><span>Daily run</span></div>
+        <div class="bib-num" id="bibNum">001</div>
+        <div class="bib-name">Heartbreak</div>
+        <div class="bib-foot"><span class="chip" aria-hidden="true"></span><span id="bibDate"></span></div>
+        <i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i>
+        <span class="stamp" id="bibStamp" hidden></span>
+      </div>
+    </div>
+    <div class="start">
+      <h1>Heartbreak</h1>
+      <p class="lede">A daily trivia run through Newton, Massachusetts.</p>
+      <p>Seven questions, 25 seconds each. Obvious answers keep you with the pack. Rare ones carry you up the Newton hills, from Lower Falls to the top of Heartbreak.</p>
+      <div class="cta">
+        <button type="button" class="btn primary big" id="startBtn">Start today's run</button>
+        <p class="status" id="homeStatus" aria-live="polite"></p>
+      </div>
+      <div class="links">
+        <button type="button" class="btn how-open">How to play</button>
+        <a class="btn" href="#training">Training runs</a>
+        <a class="btn" href="#archive">Archive</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen game" id="game" hidden>
+    <div class="hud">
+      <div class="hud-stat"><span>Mile</span><b id="hudMile">16.0</b></div>
+      <ol class="pips" id="pips" aria-label="Your seven answers"></ol>
+      <div class="hud-stat right"><span>Score</span><b id="hudScore">0</b></div>
+    </div>
+    <div class="stage">
+      <div class="play">
+        <div class="q">
+          <div class="q-meta"><span id="qCount">Question 1 of 7</span><span class="tag" id="qTag"></span></div>
+          <h2 id="qText"></h2>
+        </div>
+        <form id="form" autocomplete="off" novalidate>
+          <div class="clock" id="clock" aria-hidden="true"><span id="clockNum">25</span></div>
+          <label class="sr" for="answer">Your answer</label>
+          <input id="answer" name="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="80" placeholder="Type one answer">
+          <button type="submit" class="btn go" id="goBtn">Go</button>
+          <div class="pace" aria-hidden="true"><i id="paceBar"></i></div>
+        </form>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+        <div class="result" id="result" hidden>
+          <div class="res-top"><span class="res-tier" id="resTier"></span><span class="res-pts" id="resPts"></span></div>
+          <p class="res-answer" id="resAnswer"></p>
+          <p class="res-blurb" id="resBlurb"></p>
+          <p class="res-note" id="resNote" hidden></p>
+          <button type="button" class="btn primary" id="nextBtn">Next question</button>
+        </div>
+      </div>
+      <div class="board">
+        <p class="board-head">How rare was it?</p>
+        <ol class="ladder" id="ladder"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen results" id="results" hidden>
+    <div class="sum">
+      <p class="kicker" id="sumKicker"></p>
+      <h2 id="sumTitle"></h2>
+      <div class="sum-score"><b id="sumScore">0</b><span>of 700 points</span></div>
+      <div class="share">
+        <button type="button" class="btn primary" id="shareBtn">Copy my result</button>
+        <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
+      </div>
+      <pre class="share-text" id="shareText" hidden></pre>
+      <dl class="stats" id="stats"></dl>
+      <p class="next" id="nextRun"></p>
+      <div class="sum-links" id="sumLinks"></div>
+    </div>
+    <div class="splits-wrap">
+      <h3>Your seven answers</h3>
+      <ol class="splits" id="splitList"></ol>
+    </div>
+  </section>
+
+  <section class="screen archive" id="archive" hidden>
+    <div class="archive-head">
+      <h2>Archive</h2>
+      <p>Every daily run so far. Archive runs count toward your stats but not your streak.</p>
+    </div>
+    <ol class="days" id="dayList"></ol>
+  </section>
+</main>
+
+<div class="course" id="course" aria-hidden="true"><svg id="courseSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+<footer class="foot">
+  <p>Heartbreak is an unofficial fan game about Newton, Mass. It isn't affiliated with the City of Newton, the B.A.A. or Boston College.</p>
+</footer>
+
+<dialog id="how" aria-labelledby="howTitle">
+  <div class="how-body">
+    <h2 id="howTitle">How to run Heartbreak</h2>
+    <ul class="rules">
+      <li>Seven questions about Newton every day. Everyone gets the same seven, and a new run starts at midnight in Newton.</li>
+      <li>You get 25 seconds per question. Type one answer and press Enter.</li>
+      <li>A miss costs nothing. Keep guessing until the clock runs out.</li>
+      <li>Made a typo? We'll suggest the fix. Press Enter again to take it, or keep typing.</li>
+      <li>Common answers keep you with the pack. Rare ones climb higher. The clever pick everyone else thought of is Drafting.</li>
+      <li>Every 140 points carries you a mile up the course, from Lower Falls at mile 16 to the top of Heartbreak Hill at mile 21.</li>
+      <li>One run per day. Refreshing the page doesn't give you a do-over.</li>
+    </ul>
+    <table class="tiers">
+      <caption>What each answer is worth</caption>
+      <tbody id="tierRows"></tbody>
+    </table>
+    <form method="dialog"><button class="btn primary" type="submit">Got it</button></form>
+  </div>
+</dialog>
+
+<script src="assets/prompts.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/schedule.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/sound.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
